@@ -53,3 +53,11 @@ func NotesFor(doc, lang string) string {
 func HasChinese(doc string) bool {
 	return ParseNotes(doc)["zh"] != ""
 }
+
+// HasMarker reports whether the document contains the language marker
+// <!-- lang:zh -->, regardless of whether the Chinese section is empty.
+//
+// Callers can distinguish a missing marker (!HasMarker) from a present marker
+// with empty Chinese content (HasMarker && !HasChinese), which HasChinese alone
+// cannot express because it returns false in both cases.
+func HasMarker(doc string) bool { return strings.Index(doc, langMarker) >= 0 }
