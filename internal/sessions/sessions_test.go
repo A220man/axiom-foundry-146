@@ -31,3 +31,15 @@ func TestPublishWithValidChannel(t *testing.T) {
 func clearParsing() {
 	parsing = make(map[string]chan struct{})
 }
+
+func TestPublishAfterChannelClosedAndReopened(t *testing.T) {
+	clearParsing()
+	ch := make(chan struct{})
+	parsing["/refresh/cycle"] = ch
+	// First publish: close channel and delete entry
+	publish([]fileEntry{{path: "/refresh/cycle"}})
+	// After channel closed and entry deleted, re-publishing same path
+	// should not panic (simulates a later refresh cycle for same path)
+	publish([]fileEntry{{path: "/refresh/cycle"}})
+	t.Log("TestPublishAfterChannelClosedAndReopened passed: no panic on re-publish after close")
+}
