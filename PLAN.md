@@ -10,8 +10,12 @@ continue-implementation
 
 ### continue-implementation — Continue implementation and resolve known failures
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Run checks, fix failures, and implement the next planned feature
+
+Implementation: `internal/sessions/sessions_test.go - added TestPublishAfterChannelClosedAndReopened test`
+
+Tests: `internal/sessions/sessions_test.go - TestPublishAfterChannelClosedAndReopened`
 
